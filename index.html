@@ -1,1 +1,917 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2025 中部ダンスフェスティバル in 富山 出場申込フォーム</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+:root {
+  --gold: #c9a227;
+  --gold-light: #e8c84a;
+  --gold-dark: #a07c10;
+  --primary: #1a3a5c;
+  --primary-light: #2a5a8c;
+  --accent: #c9a227;
+  --bg: #f5f0e8;
+  --card: #ffffff;
+  --text: #2c2c2c;
+  --muted: #6b6b6b;
+  --border: #ddd;
+  --success: #27ae60;
+  --error: #e74c3c;
+  --novice-green: #27ae60;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #0d2440 0%, #1a3a5c 40%, #2a5a8c 70%, #1a3a5c 100%);
+  color: #fff;
+  padding: 28px 20px 22px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(201,162,39,0.15) 50%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+@keyframes shimmer { 0%,100%{opacity:0.5} 50%{opacity:1} }
+.header-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: #1a1a1a;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+header h1 {
+  font-size: clamp(18px, 4vw, 28px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+header h1 span { color: var(--gold-light); }
+.header-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+  margin-top: 10px;
+  font-size: 13px;
+  opacity: 0.92;
+}
+.header-info span { display: flex; align-items: center; gap: 5px; }
+.header-info i { color: var(--gold-light); }
+
+/* STEP BAR */
+.step-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  padding: 14px 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.step { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #aaa; }
+.step.active { color: var(--primary); }
+.step.done { color: var(--success); }
+.step-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 900;
+  background: #e0e0e0; color: #999;
+}
+.step.active .step-num { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; }
+.step.done .step-num { background: var(--success); color: #fff; }
+.step-sep { width: 40px; height: 2px; background: #ddd; margin: 0 6px; }
+.step-sep.done { background: var(--success); }
+
+/* CONTAINER */
+.container { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* CARD */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.card-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #fff;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.card-header i { color: var(--gold-light); font-size: 17px; }
+.card-body { padding: 20px; }
+
+/* NOTICE */
+.notice {
+  background: linear-gradient(135deg, #fff8e6, #fff3d0);
+  border: 1px solid #f0d060;
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.notice strong { color: var(--gold-dark); }
+.notice p { margin-bottom: 4px; }
+
+/* FORM GRID */
+.player-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media(max-width:600px){ .player-grid { grid-template-columns: 1fr; } }
+.col-label {
+  font-size: 13px; font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 8px;
+  padding: 6px 12px;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.col-label i { color: var(--gold-light); }
+.form-group { margin-bottom: 14px; }
+label { display: block; font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 5px; }
+label .req { color: var(--error); margin-left: 3px; font-size: 11px; }
+input[type=text], input[type=email], input[type=tel] {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border 0.2s, box-shadow 0.2s;
+  background: #fafafa;
+}
+input:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(42,90,140,0.12); background: #fff; }
+input.error { border-color: var(--error); }
+
+/* WIDTH OVERRIDES */
+.w-reg { max-width: 50%; }
+.w-zip { max-width: 33%; }
+.w-tel { max-width: 33%; }
+.w-email { max-width: 40%; }
+.w-addr { max-width: 50%; }
+@media(max-width:520px){
+  .w-reg,.w-zip,.w-tel,.w-email,.w-addr { max-width: 100% !important; }
+}
+
+/* ZIP ROW */
+.zip-row { display: flex; gap: 8px; align-items: flex-end; }
+.zip-row input { flex: 1; }
+.btn-zip {
+  white-space: nowrap;
+  padding: 9px 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  border: none; border-radius: 8px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; gap: 5px;
+  transition: opacity 0.2s;
+}
+.btn-zip:hover { opacity: 0.85; }
+.pref-city-row { display: flex; gap: 12px; }
+.pref-city-row .form-group { flex: 1; }
+
+/* EVENTS */
+.section-title {
+  font-size: 14px; font-weight: 800;
+  color: var(--primary);
+  border-left: 4px solid var(--gold);
+  padding: 4px 10px;
+  margin: 14px 0 10px;
+  background: linear-gradient(90deg, rgba(201,162,39,0.08), transparent);
+  border-radius: 0 6px 6px 0;
+}
+.event-col-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+@media(max-width:520px){ .event-col-wrap { grid-template-columns: 1fr; } }
+.event-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.dance-type-label {
+  font-size: 12px; font-weight: 700;
+  color: var(--primary-light);
+  margin-bottom: 6px;
+  display: flex; align-items: center; gap: 5px;
+}
+
+.event-item {
+  border: 1.5px solid #e0d5c5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex; align-items: flex-start; gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #fdfbf7;
+}
+.event-item:hover { border-color: var(--gold); background: #fffbf0; transform: translateY(-1px); box-shadow: 0 2px 8px rgba(201,162,39,0.15); }
+.event-item input[type=checkbox] { display: none; }
+.event-item.checked {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, #fffde7, #fff8d0);
+  box-shadow: 0 2px 10px rgba(201,162,39,0.25);
+}
+.event-check {
+  width: 20px; height: 20px; border-radius: 5px;
+  border: 2px solid #ccc;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.event-item.checked .event-check { background: var(--gold); border-color: var(--gold); }
+.event-item.checked .event-check::after { content: '✓'; color: #fff; font-size: 12px; font-weight: 900; }
+.event-info { flex: 1; }
+.event-no { font-size: 15px; font-weight: 700; color: var(--gold-dark); }
+.event-name { font-size: 13px; font-weight: 600; color: var(--text); margin: 1px 0; }
+.event-qual { font-size: 11px; color: var(--muted); }
+.event-fee { font-size: 12px; font-weight: 700; color: var(--primary); margin-top: 2px; }
+.event-fee.free { color: var(--novice-green); font-size: 13px; }
+
+/* TOTAL */
+.total-box {
+  background: linear-gradient(135deg, var(--primary) 0%, #1a4a7c 100%);
+  color: #fff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.total-label { font-size: 14px; font-weight: 700; opacity: 0.85; }
+.total-amount { font-size: 26px; font-weight: 900; color: var(--gold-light); }
+
+/* NOTES */
+.notes-list { font-size: 12.5px; color: var(--muted); line-height: 1.8; padding-left: 0; list-style: none; }
+.notes-list li::before { content: '※ '; color: var(--gold-dark); font-weight: 700; }
+
+/* BUTTONS */
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+  color: #1a1a1a;
+  font-size: 16px; font-weight: 900;
+  border: none; border-radius: 12px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 16px rgba(201,162,39,0.35);
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,162,39,0.45); }
+.btn-secondary {
+  padding: 12px 28px;
+  background: #e8e8e8;
+  color: var(--text);
+  font-size: 14px; font-weight: 700;
+  border: none; border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { background: #d5d5d5; }
+
+/* CONFIRM VIEW */
+.confirm-table { width: 100%; border-collapse: collapse; }
+.confirm-table tr { border-bottom: 1px solid #f0ece4; }
+.confirm-table th {
+  width: 30%;
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  background: #f7f3ec;
+  border-radius: 0;
+}
+.confirm-table td { padding: 10px 14px; font-size: 13.5px; }
+.event-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin: 2px 3px;
+}
+.confirm-total {
+  text-align: center;
+  font-size: 22px; font-weight: 900;
+  color: var(--gold-dark);
+  padding: 14px;
+  background: linear-gradient(135deg, #fffde7, #fff8d0);
+  border-radius: 10px;
+  margin-top: 14px;
+}
+.confirm-actions { display: flex; gap: 12px; margin-top: 20px; }
+.confirm-actions .btn-primary { flex: 1; }
+
+/* COMPLETE VIEW */
+.complete-box { text-align: center; padding: 30px 20px; }
+.complete-icon { font-size: 60px; color: var(--success); margin-bottom: 16px; }
+.complete-box h2 { font-size: 22px; color: var(--primary); margin-bottom: 12px; }
+.complete-info {
+  background: linear-gradient(135deg, #f0f7ff, #e8f0fe);
+  border-radius: 12px;
+  padding: 18px 20px;
+  text-align: left;
+  margin-top: 18px;
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+.complete-info strong { color: var(--primary); }
+
+/* SPINNER */
+.spinner { display:none; }
+.spinner.active { display:inline-block; }
+
+/* HIDE */
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">JDC公認（№202538）</div>
+  <h1>2025 中部ダンスフェスティバル <span>in 富山</span></h1>
+  <div class="header-info">
+    <span><i class="fas fa-calendar-alt"></i> 令和7年9月28日（日）11:00〜17:00（予定）</span>
+    <span><i class="fas fa-map-marker-alt"></i> 富山市婦中ふれあい館</span>
+    <span><i class="fas fa-clock"></i> 申込締切：令和7年8月29日（金）必着</span>
+  </div>
+</header>
+
+<!-- STEP BAR -->
+<div class="step-bar">
+  <div class="step active" id="step1">
+    <div class="step-num">1</div>
+    <span>入力</span>
+  </div>
+  <div class="step-sep" id="sep1"></div>
+  <div class="step" id="step2">
+    <div class="step-num">2</div>
+    <span>確認</span>
+  </div>
+  <div class="step-sep" id="sep2"></div>
+  <div class="step" id="step3">
+    <div class="step-num">3</div>
+    <span>完了</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ============================================================ 入力フォーム -->
+<div id="formView">
+
+  <!-- 申込方法ノーティス -->
+  <div class="notice">
+    <p><strong><i class="fas fa-info-circle"></i> 申込方法について</strong></p>
+    <p>出場料を郵便振込後、申込書・振込の写し・返信用はがき（宛名明記・裏面白紙）を同封の上、郵送してください。<strong>現金不可</strong></p>
+    <p><strong>【郵便振替口座】</strong> 公益社団法人 日本ダンス議会 富山県支局　口座番号：<strong>00770-4-69376</strong></p>
+    <p><strong>【申込先】</strong> 〒931-8326 富山県富山市上野新町7-56 多賀ダンススタジオ内　JDC中部総局 富山県支局 大会事務局</p>
+    <p>TEL：076-426-9339　FAX：076-426-9329</p>
+  </div>
+
+  <!-- 選手情報 -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fas fa-user-friends"></i>
+      選手情報
+    </div>
+    <div class="card-body">
+      <div class="player-grid">
+        <!-- リーダー -->
+        <div>
+          <div class="col-label"><i class="fas fa-male"></i> リーダー</div>
+          <div class="form-group">
+            <label>登録番号（6桁・半角数字）</label>
+            <input type="text" id="regLeader" class="w-reg" maxlength="6" inputmode="numeric" placeholder="123456" oninput="toHalfNum(this)">
+          </div>
+          <div class="form-group">
+            <label>氏名（ふりがな）<span class="req">必須</span></label>
+            <input type="text" id="leaderKana" placeholder="やまだ たろう" required>
+          </div>
+          <div class="form-group">
+            <label>氏名（漢字）<span class="req">必須</span></label>
+            <input type="text" id="leaderKanji" placeholder="山田 太郎" required>
+          </div>
+        </div>
+        <!-- パートナー -->
+        <div>
+          <div class="col-label"><i class="fas fa-female"></i> パートナー</div>
+          <div class="form-group">
+            <label>登録番号（6桁・半角数字）</label>
+            <input type="text" id="regPartner" class="w-reg" maxlength="6" inputmode="numeric" placeholder="654321" oninput="toHalfNum(this)">
+          </div>
+          <div class="form-group">
+            <label>氏名（ふりがな）<span class="req">必須</span></label>
+            <input type="text" id="partnerKana" placeholder="やまだ はなこ" required>
+          </div>
+          <div class="form-group">
+            <label>氏名（漢字）<span class="req">必須</span></label>
+            <input type="text" id="partnerKanji" placeholder="山田 花子" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- 連絡先 -->
+      <div style="margin-top:14px; border-top:1px solid #f0ece4; padding-top:14px;">
+        <div class="form-group">
+          <label>メールアドレス<span class="req">必須</span></label>
+          <input type="email" id="email" class="w-email" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>電話番号（携帯）<span class="req">必須</span></label>
+          <input type="tel" id="phone" class="w-tel" placeholder="090-1234-5678" inputmode="tel" oninput="toHalfNum(this)" required>
+        </div>
+        <div class="form-group">
+          <label>郵便番号<span class="req">必須</span></label>
+          <div class="zip-row" style="max-width:66%;">
+            <input type="text" id="zip" class="w-zip" maxlength="8" inputmode="numeric" placeholder="〒 1234567" oninput="toHalfNum(this)">
+            <button type="button" class="btn-zip" onclick="searchZip()"><i class="fas fa-search"></i> 検索</button>
+          </div>
+        </div>
+        <div class="pref-city-row">
+          <div class="form-group">
+            <label>都道府県<span class="req">必須</span></label>
+            <input type="text" id="pref" placeholder="富山県" required>
+          </div>
+          <div class="form-group">
+            <label>市区町村<span class="req">必須</span></label>
+            <input type="text" id="city" placeholder="富山市婦中町〇〇" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>番地・マンション名</label>
+          <input type="text" id="addr2" class="w-addr" placeholder="1-1 〇〇マンション101">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 競技区分 -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fas fa-trophy"></i>
+      出場競技区分（複数選択可）
+    </div>
+    <div class="card-body">
+
+      <!-- アマチュア -->
+      <div class="section-title"><i class="fas fa-star"></i> アマチュア</div>
+      <div class="event-col-wrap">
+        <div>
+          <div class="dance-type-label"><i class="fas fa-music"></i> ボールルーム</div>
+          <div id="amaBREvents" class="event-grid"></div>
+        </div>
+        <div>
+          <div class="dance-type-label"><i class="fas fa-fire"></i> ラテンアメリカン</div>
+          <div id="amaLAEvents" class="event-grid"></div>
+        </div>
+      </div>
+
+      <!-- ミドルシニア -->
+      <div class="section-title"><i class="fas fa-leaf"></i> ミドルシニア（男女共45歳以上）</div>
+      <div class="event-col-wrap">
+        <div>
+          <div class="dance-type-label"><i class="fas fa-music"></i> ボールルーム</div>
+          <div id="midBREvents" class="event-grid"></div>
+        </div>
+        <div>
+          <div class="dance-type-label"><i class="fas fa-fire"></i> ラテンアメリカン</div>
+          <div id="midLAEvents" class="event-grid"></div>
+        </div>
+      </div>
+
+      <!-- グランドシニア -->
+      <div class="section-title"><i class="fas fa-crown"></i> グランドシニア（男女どちらかが65歳以上）</div>
+      <div class="event-col-wrap">
+        <div>
+          <div class="dance-type-label"><i class="fas fa-music"></i> ボールルーム</div>
+          <div id="grandBREvents" class="event-grid"></div>
+        </div>
+        <div>
+          <div class="dance-type-label"><i class="fas fa-fire"></i> ラテンアメリカン</div>
+          <div id="grandLAEvents" class="event-grid"></div>
+        </div>
+      </div>
+
+      <!-- 合計 -->
+      <div class="total-box">
+        <div>
+          <div class="total-label"><i class="fas fa-yen-sign"></i> 合計出場料</div>
+          <div style="font-size:11px;opacity:0.7;margin-top:2px;">ノービス級は無料です</div>
+        </div>
+        <div class="total-amount" id="totalAmount">¥0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 注意事項 -->
+  <div class="card">
+    <div class="card-header"><i class="fas fa-exclamation-triangle"></i> 注意事項</div>
+    <div class="card-body">
+      <ul class="notes-list">
+        <li>アマノービスの使用フィガーは、ISTD・IDTA発行のテクニックブック記載の範囲内。</li>
+        <li>各セクションにおいて、出場組数によっては中止の場合もあります。</li>
+        <li>登録選手の各部門内における上位挑戦は、何れの級に対しても挑戦を認めます。</li>
+        <li>ノービス級で昇級した未登録選手は、必ず選手登録の手続きをお願い致します。</li>
+        <li>ミドルシニアA・B級戦、グランドシニアB級戦はJDC登録選手であれば、シニア登録無しで申込みできます。</li>
+        <li>自己級より下位のクラスには出場できません（シニア競技会もこれに準ずる）。</li>
+        <li>未登録選手は出場申込と同時に選手登録をしてください。</li>
+        <li>服装：アマノービスは平服。女性用シューズは必ずヒールカバー装着のこと。</li>
+        <li>出場料：オープン6,000円、その他1区分につき5,000円。ノービス級は無料。</li>
+        <li>納入された出場料は原則として返金できません。期限を過ぎた申込は遅延事務手数料（2,000円）を徴収する場合があります。</li>
+      </ul>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="goConfirm()">
+    <i class="fas fa-arrow-right"></i> 申込内容を確認する
+  </button>
+</div>
+
+<!-- ============================================================ 確認画面 -->
+<div id="confirmView" class="hidden">
+  <div class="card">
+    <div class="card-header"><i class="fas fa-clipboard-check"></i> 申込内容の確認</div>
+    <div class="card-body">
+      <table class="confirm-table">
+        <tr><th>リーダー登録番号</th><td id="c-regLeader">—</td></tr>
+        <tr><th>リーダー氏名（ふりがな）</th><td id="c-leaderKana"></td></tr>
+        <tr><th>リーダー氏名（漢字）</th><td id="c-leaderKanji"></td></tr>
+        <tr><th>パートナー登録番号</th><td id="c-regPartner">—</td></tr>
+        <tr><th>パートナー氏名（ふりがな）</th><td id="c-partnerKana"></td></tr>
+        <tr><th>パートナー氏名（漢字）</th><td id="c-partnerKanji"></td></tr>
+        <tr><th>メールアドレス</th><td id="c-email"></td></tr>
+        <tr><th>電話番号</th><td id="c-phone"></td></tr>
+        <tr><th>住所</th><td id="c-address"></td></tr>
+        <tr><th>申込競技区分</th><td id="c-events"></td></tr>
+      </table>
+      <div class="confirm-total" id="c-total"></div>
+      <div class="confirm-actions">
+        <button class="btn-secondary" onclick="goBack()"><i class="fas fa-arrow-left"></i> 戻る</button>
+        <button class="btn-primary" onclick="submitForm()" id="submitBtn">
+          <i class="fas fa-paper-plane"></i> この内容で申し込む
+          <i class="fas fa-spinner fa-spin spinner" id="sendSpinner"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ 完了画面 -->
+<div id="completeView" class="hidden">
+  <div class="card">
+    <div class="card-body">
+      <div class="complete-box">
+        <div class="complete-icon"><i class="fas fa-check-circle"></i></div>
+        <h2>申込が完了しました</h2>
+        <p style="color:var(--muted); font-size:13.5px;">確認メールをご登録のメールアドレスに送信しました。<br>主催者へも申込内容が送信されています。</p>
+        <div class="complete-info">
+          <p><strong><i class="fas fa-calendar-alt"></i> 大会開催日</strong>　令和7年9月28日（日）11:00〜17:00（予定）</p>
+          <p><strong><i class="fas fa-map-marker-alt"></i> 会　場</strong>　富山市婦中ふれあい館（富山市婦中町砂子田1-1）</p>
+          <p style="margin-top:10px;"><strong><i class="fas fa-money-bill-wave"></i> 出場料の振込先</strong></p>
+          <p>【郵便振替口座】公益社団法人 日本ダンス議会 富山県支局<br>口座番号：<strong>00770-4-69376</strong></p>
+          <p style="margin-top:6px;">振込の通信欄に<strong>「令和7年9月28日・中部ダンスフェスティバルin富山」</strong>と必ず明記してください。</p>
+          <p style="margin-top:10px;"><strong><i class="fas fa-envelope"></i> 申込書類の郵送先</strong></p>
+          <p>〒931-8326 富山県富山市上野新町7-56 多賀ダンススタジオ内<br>JDC中部総局 富山県支局 大会事務局</p>
+          <p style="margin-top:6px; color:var(--error); font-weight:700;"><strong>申込締切：令和7年8月29日（金）必着</strong></p>
+          <p style="margin-top:6px; font-size:12px; color:var(--muted);">※振込の写し・返信用はがき（宛名明記・裏面白紙）を同封の上、郵送してください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// ============================================================
+// 競技データ（アマチュア専用）
+// ============================================================
+const amaData = {
+  ballroom: [
+    { no:1,  name:'オープン ボールルーム', detail:'ＷＴＦＱ 4種目総合', qual:'JDC登録選手', fee:6000, isFree:false },
+    { no:3,  name:'B級 ボールルーム',     detail:'ＷＴ 2種目総合',    qual:'JDC登録選手', fee:5000, isFree:false },
+    { no:5,  name:'C級 ボールルーム（W）', detail:'Ｗ 単科',           qual:'JDC登録選手', fee:5000, isFree:false },
+    { no:7,  name:'C級 ボールルーム（F）', detail:'Ｆ 単科',           qual:'JDC登録選手', fee:5000, isFree:false },
+    { no:9,  name:'D級 ボールルーム（W）', detail:'Ｗ 単科',           qual:'JDC登録選手', fee:5000, isFree:false },
+    { no:11, name:'D級 ボールルーム（T）', detail:'Ｔ 単科',           qual:'JDC登録選手', fee:5000, isFree:false },
+    { no:13, name:'ノービス級 ボールルーム（W）', detail:'Ｗ 単科',    qual:'D級未満の選手', fee:0, isFree:true },
+    { no:15, name:'ノービス級 ボールルーム（T）', detail:'Ｔ 単科',    qual:'D級未満の選手', fee:0, isFree:true },
+  ],
+  latin: [
+    { no:2,  name:'オープン ラテン',      detail:'ＣＳＲＰ 4種目総合', qual:'JDC登録選手', fee:6000, isFree:false },
+    { no:4,  name:'B級 ラテン',           detail:'ＣＳ 2種目総合',     qual:'JDC登録選手', fee:5000, isFree:false },
+    { no:6,  name:'C級 ラテン（S）',      detail:'Ｓ 単科',            qual:'JDC登録選手', fee:5000, isFree:false },
+    { no:8,  name:'C級 ラテン（R）',      detail:'Ｒ 単科',            qual:'JDC登録選手', fee:5000, isFree:false },
+    { no:10, name:'D級 ラテン（C）',      detail:'Ｃ 単科',            qual:'JDC登録選手', fee:5000, isFree:false },
+    { no:12, name:'D級 ラテン（R）',      detail:'Ｒ 単科',            qual:'JDC登録選手', fee:5000, isFree:false },
+    { no:14, name:'ノービス級 ラテン（R）',detail:'Ｒ 単科',           qual:'D級未満の選手', fee:0, isFree:true },
+  ]
+};
+
+const seniorData = {
+  br: [
+    { no:17, name:'ミドルシニアA級 ボールルーム', detail:'ＷＦ 2種目総合', qual:'男女共45歳以上のJDC登録選手', fee:5000, isFree:false },
+    { no:19, name:'ミドルシニアB級 ボールルーム', detail:'ＷＴ 2種目総合', qual:'男女共45歳以上のJDC登録選手', fee:5000, isFree:false },
+  ],
+  la: [
+    { no:18, name:'ミドルシニアA級 ラテン', detail:'（ラテン種目）', qual:'男女共45歳以上のJDC登録選手', fee:5000, isFree:false },
+    { no:20, name:'ミドルシニアB級 ラテン', detail:'（ラテン種目）', qual:'男女共45歳以上のJDC登録選手', fee:5000, isFree:false },
+  ]
+};
+
+const grandData = {
+  br: [
+    { no:21, name:'グランドシニアB級 ボールルーム', detail:'Ｗ 単科', qual:'男女どちらかが65歳以上のJDC登録選手', fee:5000, isFree:false },
+  ],
+  la: []
+};
+
+const allEvents = [
+  ...amaData.ballroom, ...amaData.latin,
+  ...seniorData.br,    ...seniorData.la,
+  ...grandData.br,     ...grandData.la
+];
+
+// ============================================================
+// フォーム構築
+// ============================================================
+function buildEventItem(ev) {
+  const div = document.createElement('div');
+  div.className = 'event-item';
+  div.dataset.no = ev.no;
+  div.dataset.fee = ev.fee;
+  div.innerHTML = `
+    <div class="event-check"></div>
+    <div class="event-info">
+      <div class="event-no">区分 ${ev.no}</div>
+      <div class="event-name">${ev.name}</div>
+      <div class="event-qual">${ev.detail} ／ ${ev.qual}</div>
+      <div class="event-fee ${ev.isFree?'free':''}">${ev.isFree ? '🎉 無料' : '¥'+ev.fee.toLocaleString()}</div>
+    </div>
+  `;
+  div.addEventListener('click', () => {
+    div.classList.toggle('checked');
+    calcTotal();
+  });
+  return div;
+}
+
+function buildEvents() {
+  const render = (id, evs) => {
+    const c = document.getElementById(id);
+    c.innerHTML = '';
+    evs.forEach(ev => c.appendChild(buildEventItem(ev)));
+  };
+  render('amaBREvents',   amaData.ballroom);
+  render('amaLAEvents',   amaData.latin);
+  render('midBREvents',   seniorData.br);
+  render('midLAEvents',   seniorData.la);
+  render('grandBREvents', grandData.br);
+  render('grandLAEvents', grandData.la);
+}
+
+function calcTotal() {
+  const checked = document.querySelectorAll('.event-item.checked');
+  let total = 0;
+  checked.forEach(el => { total += parseInt(el.dataset.fee); });
+  document.getElementById('totalAmount').textContent = '¥' + total.toLocaleString();
+}
+
+// ============================================================
+// 郵便番号 zipcloud JSONP
+// ============================================================
+function toHalfNum(el) {
+  el.value = el.value
+    .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+    .replace(/[^\d\-]/g, '');
+}
+
+function searchZip() {
+  const raw = document.getElementById('zip').value
+    .replace(/-/g, '')
+    .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+    .replace(/\D/g, '');
+  if (raw.length !== 7) { alert('郵便番号を7桁で入力してください'); return; }
+  const btn = document.querySelector('.btn-zip');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+  const cbName = '_zipCb_' + Date.now();
+  const script = document.createElement('script');
+  window[cbName] = function(data) {
+    delete window[cbName];
+    document.head.removeChild(script);
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-search"></i> 検索';
+    if (data.results) {
+      const r = data.results[0];
+      document.getElementById('pref').value = r.address1;
+      document.getElementById('city').value = r.address2 + r.address3;
+    } else {
+      alert('住所が見つかりませんでした。手動で入力してください。');
+    }
+  };
+  script.onerror = function() {
+    delete window[cbName];
+    document.head.removeChild(script);
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-search"></i> 検索';
+    alert('住所検索に失敗しました。手動で入力してください。');
+  };
+  script.src = `https://zipcloud.ibsnet.co.jp/api/search?zipcode=${raw}&callback=${cbName}`;
+  document.head.appendChild(script);
+}
+
+// ============================================================
+// バリデーション → 確認画面
+// ============================================================
+function goConfirm() {
+  const fields = [
+    {id:'leaderKana',   label:'リーダー氏名（ふりがな）'},
+    {id:'leaderKanji',  label:'リーダー氏名（漢字）'},
+    {id:'partnerKana',  label:'パートナー氏名（ふりがな）'},
+    {id:'partnerKanji', label:'パートナー氏名（漢字）'},
+    {id:'email',        label:'メールアドレス'},
+    {id:'phone',        label:'電話番号'},
+    {id:'zip',          label:'郵便番号'},
+    {id:'pref',         label:'都道府県'},
+    {id:'city',         label:'市区町村'},
+  ];
+  let ok = true;
+  fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    el.classList.remove('error');
+    if (!el.value.trim()) { el.classList.add('error'); ok = false; }
+  });
+  if (!ok) { alert('必須項目を入力してください'); return; }
+
+  const checked = document.querySelectorAll('.event-item.checked');
+  if (!checked.length) { alert('競技区分を1つ以上選択してください'); return; }
+
+  // 確認画面へ
+  document.getElementById('c-regLeader').textContent   = document.getElementById('regLeader').value || '（未記入）';
+  document.getElementById('c-leaderKana').textContent  = document.getElementById('leaderKana').value;
+  document.getElementById('c-leaderKanji').textContent = document.getElementById('leaderKanji').value;
+  document.getElementById('c-regPartner').textContent  = document.getElementById('regPartner').value || '（未記入）';
+  document.getElementById('c-partnerKana').textContent  = document.getElementById('partnerKana').value;
+  document.getElementById('c-partnerKanji').textContent = document.getElementById('partnerKanji').value;
+  document.getElementById('c-email').textContent = document.getElementById('email').value;
+  document.getElementById('c-phone').textContent = document.getElementById('phone').value;
+  const addr = [
+    '〒' + document.getElementById('zip').value,
+    document.getElementById('pref').value,
+    document.getElementById('city').value,
+    document.getElementById('addr2').value
+  ].filter(Boolean).join(' ');
+  document.getElementById('c-address').textContent = addr;
+
+  const evDiv = document.getElementById('c-events');
+  evDiv.innerHTML = '';
+  let total = 0;
+  checked.forEach(el => {
+    const no = el.dataset.no;
+    const fee = parseInt(el.dataset.fee);
+    total += fee;
+    const ev = allEvents.find(e => e.no == no);
+    const tag = document.createElement('span');
+    tag.className = 'event-tag';
+    tag.textContent = `区分${no} ${ev ? ev.name : ''}`;
+    evDiv.appendChild(tag);
+  });
+  document.getElementById('c-total').textContent = `合計出場料：¥${total.toLocaleString()}`;
+
+  document.getElementById('formView').classList.add('hidden');
+  document.getElementById('confirmView').classList.remove('hidden');
+  setStep(2);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function goBack() {
+  document.getElementById('confirmView').classList.add('hidden');
+  document.getElementById('formView').classList.remove('hidden');
+  setStep(1);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ============================================================
+// EmailJS 送信
+// ============================================================
+emailjs.init('3A228NVyE5NVMxev8');
+
+async function submitForm() {
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  document.getElementById('sendSpinner').classList.add('active');
+
+  const checked = document.querySelectorAll('.event-item.checked');
+  let total = 0;
+  const eventLines = [];
+  checked.forEach(el => {
+    const no = el.dataset.no;
+    const fee = parseInt(el.dataset.fee);
+    total += fee;
+    const ev = allEvents.find(e => e.no == no);
+    eventLines.push(`区分${no}：${ev ? ev.name + ' （' + ev.detail + '）' : ''} → ${fee===0?'無料':'¥'+fee.toLocaleString()}`);
+  });
+  const eventsLine = eventLines.join('\n');
+
+  const regLeader  = document.getElementById('regLeader').value  || '（未記入）';
+  const regPartner = document.getElementById('regPartner').value || '（未記入）';
+  const leaderKana  = document.getElementById('leaderKana').value;
+  const leaderKanji = document.getElementById('leaderKanji').value;
+  const partnerKana  = document.getElementById('partnerKana').value;
+  const partnerKanji = document.getElementById('partnerKanji').value;
+  const emailVal = document.getElementById('email').value;
+  const phoneVal = document.getElementById('phone').value;
+  const addrVal  = [
+    '〒'+document.getElementById('zip').value,
+    document.getElementById('pref').value,
+    document.getElementById('city').value,
+    document.getElementById('addr2').value
+  ].filter(Boolean).join(' ');
+
+  const messageBody =
+    `大会開催日：令和7年9月28日（日）\n` +
+    `\nリーダー登録番号：${regLeader}\n` +
+    `リーダー：${leaderKanji}（${leaderKana}）\n` +
+    `パートナー登録番号：${regPartner}\n` +
+    `パートナー：${partnerKanji}（${partnerKana}）\n` +
+    `\nメールアドレス：${emailVal}\n` +
+    `電話番号：${phoneVal}\n` +
+    `住所：${addrVal}\n` +
+    `\n【申込競技区分】\n${eventsLine}\n` +
+    `\n合計出場料：¥${total.toLocaleString()}`;
+
+  const params = {
+    to_email:  'jdc.chubu@gmail.com',
+    cc_email:  emailVal,
+    reply_to:  emailVal,
+    from_name: leaderKanji + ' / ' + partnerKanji,
+    event_name:'2025 中部ダンスフェスティバル in 富山',
+    reg_no:    `リーダー：${regLeader} ／ パートナー：${regPartner}`,
+    leader:    leaderKanji + '（' + leaderKana + '）',
+    partner:   partnerKanji + '（' + partnerKana + '）',
+    phone:     phoneVal,
+    email:     emailVal,
+    address:   addrVal,
+    events:    eventsLine,
+    total_fee: '¥' + total.toLocaleString(),
+    message:   messageBody,
+  };
+
+  try {
+    await emailjs.send('service_guqkzna', 'template_yjehnbv', params);
+    document.getElementById('confirmView').classList.add('hidden');
+    document.getElementById('completeView').classList.remove('hidden');
+    setStep(3);
+    window.scrollTo({top:0, behavior:'smooth'});
+  } catch(err) {
+    console.error(err);
+    alert('送信に失敗しました。しばらく後に再度お試しください。\n' + JSON.stringify(err));
+    btn.disabled = false;
+    document.getElementById('sendSpinner').classList.remove('active');
+  }
+}
+
+// ============================================================
+// ステップバー
+// ============================================================
+function setStep(n) {
+  for (let i=1; i<=3; i++) {
+    const s = document.getElementById('step'+i);
+    s.classList.remove('active','done');
+    if (i < n) s.classList.add('done');
+    else if (i === n) s.classList.add('active');
+  }
+  for (let i=1; i<=2; i++) {
+    const sep = document.getElementById('sep'+i);
+    sep.classList.toggle('done', i < n);
+  }
+}
+
+// ============================================================
+// INIT
+// ============================================================
+buildEvents();
+</script>
+</body>
+</html>
